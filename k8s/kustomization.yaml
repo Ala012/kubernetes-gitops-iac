@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: task-platform
+resources:
+  - namespace.yaml
+  - api.yaml
+  - prometheus.yaml
+  - grafana.yaml
+configMapGenerator:
+  - name: grafana-dashboards
+    files:
+      - api.json=dashboards/api.json
+# Le mot de passe Grafana n est PAS versionne : creez le secret avant d appliquer
+#   kubectl -n task-platform create secret generic grafana-admin --from-literal=password=<mdp>
+# (Terraform le cree automatiquement, voir ../terraform)
